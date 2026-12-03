@@ -1,26 +1,27 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+  box-sizing: border-box; /* ширина считается вместе с рамками и отступами */
 }
 
 html {
-  block-size: 100%;
+  block-size: 100%; /* высота страницы = один экран */
 }
 
 .page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  inline-size: 1200px;
-  block-size: 100%;
-  margin: auto;
-  color: #fff;
-  font-family: 'Fira Sans Condensed', sans-serif;
-  font-size: 18px;
-  background-color: #1b1919;
+  display: flex; /* флекс-контейнер */
+  justify-content: center; /* содержимое по центру горизонтали */
+  align-items: center; /* и по вертикали */
+  inline-size: 1200px; /* фиксированная ширина страницы */
+  block-size: 100%; /* на всю высоту экрана */
+  margin: auto; /* центрирование на широких мониторах */
+  color: #fff; /* белый текст по умолчанию */
+  font-family: 'Fira Sans Condensed', sans-serif; /* основной шрифт */
+  font-size: 18px; /* базовый размер текста */
+  background-color: #1b1919; /* тёмный фон всей страницы */
 }
 
+/* сброс дефолтных отступов браузера */
 h1,
 h2,
 h3,
@@ -37,131 +38,134 @@ fieldset {
 
 ul,
 ol {
-  list-style: none;
+  list-style: none; /* убирает точки и нумерацию */
 }
 
-/* Кастомный скроллбар */
+/* кастомный скроллбар */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+  width: 4px; /* тонкая полоска прокрутки */
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgb(217 217 217 / 10%);
+  background: rgb(217 217 217 / 10%); /* почти прозрачный жёлоб */
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #D9D9D9;
+  background-color: #D9D9D9; /* светлая «ручка» ползунка */
 }
 
-/* Паттерн скрытия элементов */
+/* класс-невидимка: скрыть с экрана, оставить для скринридеров */
 .visually-hidden {
-  position: absolute;
-  inline-size: 1px;
+  position: absolute; /* вырывает из потока */
+  inline-size: 1px; /* сжимает в пиксель */
   block-size: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
+  overflow: hidden; /* прячет выступающее */
+  clip: rect(0 0 0 0); /* вырезает содержимое */
+  clip-path: inset(50%); /* современный вариант вырезания */
+  white-space: nowrap; /* текст в одну строку, не расползается */
 }
 
 /* Шаг 1. Лейаут */
+
 .content {
-  display: flex;
-  align-items: flex-end;
-  inline-size: 1140px;
-  gap: 30px;
+  display: flex; /* плеер и список в один ряд */
+  align-items: flex-end; /* прижаты к нижнему краю */
+  inline-size: 1140px; /* ширина композиции */
+  gap: 30px; /* зазор между колонками */
 }
 
 .search-form {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  display: flex; /* форма в строку */
+  justify-content: space-between; /* элементы по краям */
+  align-items: flex-start; /* выровнены по верху */
 }
 
 .content__details {
-  display: flex;
+  display: flex; /* вертикальный столб блоков */
   flex-direction: column;
-  inline-size: 100%;
-  block-size: 100%;
-  gap: 26px;
+  inline-size: 100%; /* вся ширина */
+  block-size: 100%; /* вся высота */
+  gap: 26px; /* ровный шаг между блоками */
 }
 
 .content__list-container {
-  position: relative;
-  display: flex;
+  position: relative; /* точка отсчёта для внутренних позиционирований */
+  display: flex; /* карточки стопкой */
   flex-direction: column;
   gap: 30px;
-  block-size: 298px;
-  overflow-y: auto;
+  block-size: 298px; /* фиксированная высота «окна» */
+  overflow-y: auto; /* вертикальный скролл внутри блока */
 }
 
 /* Шаг 2. Уточнение размеров */
+
 .result__video-container {
-  position: relative;
-  inline-size: 711px;
+  position: relative; /* контейнер для абсолютных элементов внутри */
+  inline-size: 711px; /* жёсткие размеры под плеер */
   block-size: 386px;
-  margin-block-end: 16px;
+  margin-block-end: 16px; /* отступ снизу */
 }
 
 .result__video {
-  inline-size: 100%;
+  inline-size: 100%; /* видео на всю площадь контейнера */
   block-size: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: cover; /* заполнить рамку, лишнее обрезать */
+  object-position: center; /* центрировать кадр */
 }
 
 .content__list {
-  width: 399px;
+  width: 399px; /* фиксированная ширина колонки карточек */
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* стопкой */
   gap: 30px;
 }
 
 .content__video-card {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: flex; /* текст слева — превью справа */
+  align-items: flex-start; /* прижаты к верху */
+  justify-content: space-between; /* размазать по краям */
   gap: 6px;
 }
 
 .content__video-card-thumbnail {
-  inline-size: 194px;
+  inline-size: 194px; /* миниатюра одного кроя */
   block-size: 103px;
-  object-fit: cover;
+  object-fit: cover; /* кадрирование картинки */
   object-position: center;
-  flex-shrink: 0;
+  flex-shrink: 0; /* запрет сжиматься */
 }
 
 .content__video-card-description-container {
-  flex-grow: 1;
-  min-width: 0;
+  flex-grow: 1; /* забирает свободное место */
+  min-width: 0; /* позволяет тексту внутри честно обрезаться */
 }
 
 /* Шаг 3. Стили текстов */
+
 .search-form__fieldset-title {
   margin-block-end: 5px;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
-  font-weight: 400;
-  line-height: 1.2;
+  font-weight: 400; /* обычная жирность */
+  line-height: 1.2; /* плотный межстрочный интервал */
 }
 
 .title {
-  font-family: Oswald, sans-serif;
-  font-size: 75px;
-  font-weight: 700;
-  line-height: 0.94;
-  text-transform: uppercase;
+  font-family: Oswald, sans-serif; /* узкий шрифт-контраст */
+  font-size: 75px; /* крупный заголовок-плакат */
+  font-weight: 700; /* жирный */
+  line-height: 0.94; /* строки почти слипаются */
+  text-transform: uppercase; /* капс */
 }
 
 .content__accent {
-  color: #545050;
+  color: #545050; /* приглушённый серый акцент */
 }
 
 .content__card-link {
-  display: block;
+  display: block; /* кликабельна вся площадь карточки */
   color: #fff;
-  text-decoration: none;
+  text-decoration: none; /* без подчёркивания */
 }
 
 .content__video-card-title {
@@ -171,101 +175,103 @@ ol {
   font-weight: 700;
   line-height: 1;
   text-transform: uppercase;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow: hidden; /* трюк с обрезкой: ниже три свойства */
+  white-space: nowrap; /* запрет переноса строк */
+  text-overflow: ellipsis; /* многоточие на обрезанном месте */
 }
 
 .content__video-card-description {
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
   font-weight: 400;
-  line-height: 16.2px;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  line-height: 16.2px; /* компактный интервал */
+  display: -webkit-box; /* режим для обрезки по строкам */
+  -webkit-box-orient: vertical; /* строки вертикально */
+  -webkit-line-clamp: 4; /* максимум 4 строки */
   line-clamp: 4;
-  overflow: hidden;
+  overflow: hidden; /* остальное скрыть */
 }
 
 /* Шаг 4. Формы и их состояния */
+
 .search-form__fieldset {
-  border: none;
+  border: none; /* без системных рамок групп */
 }
 
 .search-form__checkbox-list {
-  display: flex;
+  display: flex; /* чекбоксы в ряд */
   gap: 15px;
 }
 
 .search-form__label {
-  display: flex;
+  display: flex; /* подпись и чекбокс в строку */
   align-items: center;
-  inline-size: fit-content;
+  inline-size: fit-content; /* не растягиваться на всю строку */
   gap: 5px;
-  cursor: pointer;
+  cursor: pointer; /* курсор-рука: кликабельно */
 }
 
 .search-form__label:has(:focus-visible) {
-  outline: 1px solid #fff;
+  outline: 1px solid #fff; /* подсветка всей подписи при фокусе с клавиатуры */
   outline-offset: 1px;
 }
 
 .search-form__textfield {
-  inline-size: 225px;
+  inline-size: 225px; /* ширина поля */
   min-block-size: 27px;
-  border: none;
-  border-block-start: 1px solid #fff;
-  border-block-end: 1px solid #fff;
+  border: none; /* без дефолтной рамки */
+  border-block-start: 1px solid #fff; /* линия только сверху... */
+  border-block-end: 1px solid #fff; /* ...и снизу */
   color: #fff;
-  font-family: inherit;
+  font-family: inherit; /* шрифт наследуется от родителя */
   font-size: inherit;
   font-weight: 400;
-  background-color: transparent;
-  appearance: none;
+  background-color: transparent; /* прозрачный фон */
+  appearance: none; /* убрать системное оформление */
 }
 
 .search-form__textfield::placeholder {
-  color: rgb(255 255 255 / 0.7);
+  color: rgb(255 255 255 / 0.7); /* полупрозрачная подсказка */
 }
 
 .search-form__textfield:active {
-  border-inline-start: 1px solid #fff;
+  border-inline-start: 1px solid #fff; /* при клике добавить боковые линии */
   border-inline-end: 1px solid #fff;
 }
 
 .search-form__textfield:focus {
-  outline: none;
+  outline: none; /* без системной обводки фокуса */
 }
 
 .search-form__pseudo-checkbox {
-  inline-size: 19px;
+  inline-size: 19px; /* самодельный чекбокс-квадрат */
   block-size: 19px;
   border: 1px solid #fff;
   padding: 1px;
 }
 
 .search-form__pseudo-checkbox::after {
-  content: '';
+  content: ''; /* пустой заполнитель внутри квадрата */
   display: block;
   inline-size: 100%;
   block-size: 100%;
   background-color: #fff;
-  opacity: 0;
+  opacity: 0; /* пока невидим */
 }
 
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
-  opacity: 1;
+  opacity: 1; /* чекбокс отмечен — заполнитель проявился */
 }
 
 .search-form__label:hover .search-form__label-text {
-  text-decoration: underline;
+  text-decoration: underline; /* подчёркивание при наведении */
 }
 
 /* Шаг 5. Кнопки и их состояния */
+
 .button {
-  min-block-size: 34px;
-  border: 1px solid #fff;
+  min-block-size: 34px; /* минимальная высота */
+  border: 1px solid #fff; /* «призрачная» кнопка: прозрачный фон + рамка */
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
@@ -275,43 +281,44 @@ ol {
 }
 
 .search-form__submit-button {
-  inline-size: 194px;
-  align-self: flex-end;
+  inline-size: 194px; /* ширина под форму */
+  align-self: flex-end; /* прижата к правому краю */
 }
 
 .more-button {
-  inline-size: 100%;
+  inline-size: 100%; /* на всю ширину колонки */
 }
 
 .button:hover {
-  text-decoration: underline;
+  text-decoration: underline; /* подчёркивание при наведении */
 }
 
 .button:active {
-  background-color: #545050;
+  background-color: #545050; /* заливка в момент нажатия */
 }
 
 .button:focus {
-  outline: none;
+  outline: none; /* убрать системную обводку */
 }
 
 .button:focus-visible {
-  outline: 1px solid #fff;
+  outline: 1px solid #fff; /* своя обводка — только для клавиатуры */
   outline-offset: 1px;
 }
 
 /* Шаг 6. Состояния карточек */
+
 .content__list-item {
-  padding-inline-start: 3px;
+  padding-inline-start: 3px; /* воздух по бокам для обводки фокуса */
   padding-inline-end: 3px;
 }
 
 .content__card-link_current {
-  background-color: #545050;
+  background-color: #545050; /* текущая карточка: «вы здесь» */
 }
 
 .content__card-link:active {
-  background-color: #545050;
+  background-color: #545050; /* то же в момент клика */
 }
 
 .content__card-link:hover {
@@ -323,5 +330,5 @@ ol {
 }
 
 .content__card-link:focus-visible {
-  outline: 1px solid #fff;
+  outline: 1px solid #fff; /* обводка для клавиатурной навигации */
 }
